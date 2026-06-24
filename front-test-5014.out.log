@@ -1,0 +1,59 @@
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (36ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT "MigrationId", "ProductVersion"
+      FROM "__EFMigrationsHistory"
+      ORDER BY "MigrationId";
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (9ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (9ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE IF NOT EXISTS "__EFMigrationsHistory" (
+          "MigrationId" character varying(150) NOT NULL,
+          "ProductVersion" character varying(32) NOT NULL,
+          CONSTRAINT "PK___EFMigrationsHistory" PRIMARY KEY ("MigrationId")
+      );
+info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (6ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      LOCK TABLE "__EFMigrationsHistory" IN ACCESS EXCLUSIVE MODE
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT "MigrationId", "ProductVersion"
+      FROM "__EFMigrationsHistory"
+      ORDER BY "MigrationId";
+info: Microsoft.EntityFrameworkCore.Migrations[20405]
+      No migrations were applied. The database is already up to date.
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://localhost:5014
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: C:\Users\monte\Documents\PruebaAspNetRentas\RentalPlatform.Api
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (27ms) [Parameters=[@ownerId='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT p."Id", p."Address", p."City", p."Country", p."CreatedAtUtc", p."Description", p."IsActive", p."OwnerId", p."PricePerNight", p."Title"
+      FROM "Properties" AS p
+      WHERE p."OwnerId" = @ownerId
+      ORDER BY p."City", p."Title"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (108ms) [Parameters=[@propertyIds='?' (DbType = Object), @to='?' (DbType = Date), @from='?' (DbType = Date)], CommandType='Text', CommandTimeout='30']
+      SELECT b."Id", b."CheckInDate", b."CheckInTime", b."CheckOutDate", b."CheckOutTime", b."CreatedAtUtc", b."GuestId", b."PropertyId", b."Status", b."TotalPrice"
+      FROM "Bookings" AS b
+      WHERE b."PropertyId" = ANY (@propertyIds) AND b."Status" = 2 AND b."CheckInDate" < @to AND @from < b."CheckOutDate"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@ownerId='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT p."Id", p."Address", p."City", p."Country", p."CreatedAtUtc", p."Description", p."IsActive", p."OwnerId", p."PricePerNight", p."Title"
+      FROM "Properties" AS p
+      WHERE p."OwnerId" = @ownerId
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (6ms) [Parameters=[@propertyIds='?' (DbType = Object), @to='?' (DbType = Date), @from='?' (DbType = Date)], CommandType='Text', CommandTimeout='30']
+      SELECT b."Id", p."Title", p."City", u."FullName", u."Email", b."CheckInDate", b."CheckOutDate", b."CheckInTime", b."CheckOutTime", b."TotalPrice"
+      FROM "Bookings" AS b
+      INNER JOIN "Properties" AS p ON b."PropertyId" = p."Id"
+      INNER JOIN "Users" AS u ON b."GuestId" = u."Id"
+      WHERE b."PropertyId" = ANY (@propertyIds) AND b."Status" = 2 AND b."CheckInDate" < @to AND @from < b."CheckOutDate"
+      ORDER BY b."CheckInDate"

@@ -1,0 +1,29 @@
+﻿services:
+  api:
+    build:
+      context: ./RentalPlatform.Api
+      dockerfile: Dockerfile
+    container_name: rental_platform_api
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__DefaultConnection: Host=postgres;Port=5432;Database=rental_platform;Username=rental_user;Password=rental_password
+    ports:
+      - "5005:8080"
+    depends_on:
+      - postgres
+
+  postgres:
+    image: postgres:17
+    container_name: rental_platform_postgres
+    environment:
+      POSTGRES_DB: rental_platform
+      POSTGRES_USER: rental_user
+      POSTGRES_PASSWORD: rental_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - rental_platform_data:/var/lib/postgresql/data
+
+volumes:
+  rental_platform_data:

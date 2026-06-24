@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rental Platform</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="publicApp" class="public-app">
+    <header class="public-header">
+      <div class="brand">
+        <span class="brand-mark">RP</span>
+        <div>
+          <strong>Rental Platform</strong>
+          <small>Verified short-term stays</small>
+        </div>
+      </div>
+      <nav class="public-actions">
+        <a href="/swagger" target="_blank" rel="noreferrer">API Docs</a>
+        <button id="openLoginButton" type="button">Sign in</button>
+        <button id="openRegisterButton" type="button" class="secondary-button">Create account</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="public-hero">
+        <div class="hero-copy">
+          <span>Medellin rental marketplace</span>
+          <h1>Book verified stays with owner-grade availability control.</h1>
+          <p>Browse the catalog as a guest, complete KYC before booking, and keep every reservation protected from date overlaps.</p>
+          <div class="hero-actions">
+            <button id="heroSearchButton" type="button">Explore stays</button>
+            <button id="heroLoginButton" type="button" class="secondary-button">I already have an account</button>
+          </div>
+        </div>
+        <form class="hero-search" id="publicSearchForm">
+          <label>
+            City
+            <input id="publicCityInput" value="Medellin" autocomplete="off">
+          </label>
+          <label>
+            Check-in
+            <input id="publicCheckInInput" type="date" value="2026-07-01">
+          </label>
+          <label>
+            Check-out
+            <input id="publicCheckOutInput" type="date" value="2026-07-05">
+          </label>
+          <button type="submit">Search availability</button>
+        </form>
+      </section>
+
+      <section class="section-block" id="catalogSection">
+        <div class="section-heading">
+          <div>
+            <h2>Available stays</h2>
+            <p>Public browsing is open. Booking requires a guest account and approved KYC.</p>
+          </div>
+        </div>
+        <div class="property-grid" id="publicPropertyGrid"></div>
+      </section>
+
+      <section class="section-block">
+        <div class="section-heading">
+          <div>
+            <h2>How the platform works</h2>
+            <p>The frontend is aligned with the business rules implemented in the ASP.NET Core API.</p>
+          </div>
+        </div>
+        <div class="info-grid">
+          <article>
+            <strong>Search first</strong>
+            <span>Visitors can inspect available properties before creating an account.</span>
+          </article>
+          <article>
+            <strong>KYC before booking</strong>
+            <span>Guests must be approved before the first booking can be confirmed.</span>
+          </article>
+          <article>
+            <strong>No double-booking</strong>
+            <span>Availability is enforced by backend overlap checks and transactions.</span>
+          </article>
+          <article>
+            <strong>Owner reporting</strong>
+            <span>Owners manage inventory, inspect bookings, view metrics, and export Excel reports.</span>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="authApp" class="auth-app hidden">
+    <aside class="app-sidebar">
+      <div class="brand">
+        <span class="brand-mark">RP</span>
+        <div>
+          <strong id="appRoleTitle">Workspace</strong>
+          <small id="appUserLabel">Loading account</small>
+        </div>
+      </div>
+      <nav class="app-nav" id="appNav"></nav>
+      <div class="sidebar-card">
+        <strong id="sidebarStatusTitle">Ready</strong>
+        <small id="sidebarStatusText">Connected to API</small>
+      </div>
+      <button id="logoutButton" type="button" class="secondary-button">Sign out</button>
+    </aside>
+    <main class="app-main">
+      <header class="app-topbar">
+        <div>
+          <h1 id="appTitle">Workspace</h1>
+          <p id="appSubtitle">Role-based operational view.</p>
+        </div>
+        <a class="docs-link" href="/swagger" target="_blank" rel="noreferrer">Swagger</a>
+      </header>
+      <section id="appContent"></section>
+    </main>
+  </div>
+
+  <dialog id="loginDialog" class="auth-dialog">
+    <form method="dialog" class="dialog-card" id="loginForm">
+      <div class="dialog-header">
+        <div>
+          <h2>Sign in</h2>
+          <p>Use an existing account. Admin access uses a fixed code.</p>
+        </div>
+        <button class="icon-button" value="cancel" type="submit">x</button>
+      </div>
+      <label>
+        Email
+        <input id="loginEmailInput" type="email" required value="guest@rental.local">
+      </label>
+      <label>
+        Role
+        <select id="loginRoleInput">
+          <option value="Guest">Guest</option>
+          <option value="Owner">Owner</option>
+          <option value="Admin">Admin</option>
+        </select>
+      </label>
+      <label>
+        Admin code
+        <input id="loginCodeInput" placeholder="Required only for Admin">
+      </label>
+      <div class="dialog-actions">
+        <button type="submit">Enter workspace</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="registerDialog" class="auth-dialog">
+    <form method="dialog" class="dialog-card" id="registerForm">
+      <div class="dialog-header">
+        <div>
+          <h2>Create account</h2>
+          <p>Guests can book after KYC. Owners can publish inventory.</p>
+        </div>
+        <button class="icon-button" value="cancel" type="submit">x</button>
+      </div>
+      <label>
+        Full name
+        <input id="registerNameInput" required value="Carlos Guest">
+      </label>
+      <label>
+        Email
+        <input id="registerEmailInput" type="email" required value="carlos.guest@rental.local">
+      </label>
+      <label>
+        Account type
+        <select id="registerRoleInput">
+          <option value="1">Guest</option>
+          <option value="2">Owner</option>
+        </select>
+      </label>
+      <div class="dialog-actions">
+        <button type="submit">Create account</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

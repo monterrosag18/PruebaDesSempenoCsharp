@@ -1,0 +1,155 @@
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (19ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT "MigrationId", "ProductVersion"
+      FROM "__EFMigrationsHistory"
+      ORDER BY "MigrationId";
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE IF NOT EXISTS "__EFMigrationsHistory" (
+          "MigrationId" character varying(150) NOT NULL,
+          "ProductVersion" character varying(32) NOT NULL,
+          CONSTRAINT "PK___EFMigrationsHistory" PRIMARY KEY ("MigrationId")
+      );
+info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      LOCK TABLE "__EFMigrationsHistory" IN ACCESS EXCLUSIVE MODE
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT "MigrationId", "ProductVersion"
+      FROM "__EFMigrationsHistory"
+      ORDER BY "MigrationId";
+info: Microsoft.EntityFrameworkCore.Migrations[20405]
+      No migrations were applied. The database is already up to date.
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://localhost:5015
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: C:\Users\monte\Documents\PruebaAspNetRentas\RentalPlatform.Api
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (59ms) [Parameters=[@email='?'], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+          SELECT 1
+          FROM "Users" AS u
+          WHERE u."Email" = @email)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (20ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = DateTime), @p2='?', @p3='?', @p4='?' (DbType = Int32), @p5='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "Users" ("Id", "CreatedAtUtc", "Email", "FullName", "KycStatus", "Role")
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (6ms) [Parameters=[@request_UserId='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT u."Id", u."CreatedAtUtc", u."Email", u."FullName", u."KycStatus", u."Role"
+      FROM "Users" AS u
+      WHERE u."Id" = @request_UserId
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (13ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = Decimal), @p2='?' (DbType = DateTime), @p3='?' (DbType = Date), @p4='?', @p5='?', @p6='?', @p7='?', @p8='?' (DbType = Int32), @p9='?' (DbType = Guid), @p11='?' (DbType = Guid), @p10='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "KycVerifications" ("Id", "ConfidenceScore", "CreatedAtUtc", "ExtractedBirthDate", "ExtractedDocumentNumber", "ExtractedFirstName", "ExtractedLastName", "ProviderName", "Status", "UserId")
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9);
+      UPDATE "Users" SET "KycStatus" = @p10
+      WHERE "Id" = @p11;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (19ms) [Parameters=[@Format='?', @end='?' (DbType = Date), @start='?' (DbType = Date)], CommandType='Text', CommandTimeout='30']
+      SELECT p."Id", p."Address", p."City", p."Country", p."CreatedAtUtc", p."Description", p."IsActive", p."OwnerId", p."PricePerNight", p."Title"
+      FROM "Properties" AS p
+      WHERE p."IsActive" AND p."City" ILIKE @Format ESCAPE '' AND NOT EXISTS (
+          SELECT 1
+          FROM "Bookings" AS b
+          WHERE b."PropertyId" = p."Id" AND b."Status" IN (1, 2) AND b."CheckInDate" < @end AND @start < b."CheckOutDate")
+      ORDER BY p."City", p."PricePerNight"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@request_PropertyId='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT p."Id", p."Address", p."City", p."Country", p."CreatedAtUtc", p."Description", p."IsActive", p."OwnerId", p."PricePerNight", p."Title"
+      FROM "Properties" AS p
+      WHERE p."Id" = @request_PropertyId AND p."IsActive"
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@request_GuestId='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT u."Id", u."CreatedAtUtc", u."Email", u."FullName", u."KycStatus", u."Role"
+      FROM "Users" AS u
+      WHERE u."Id" = @request_GuestId
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@request_PropertyId='?' (DbType = Guid), @request_CheckOutDate='?' (DbType = Date), @request_CheckInDate='?' (DbType = Date)], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+          SELECT 1
+          FROM "Bookings" AS b
+          WHERE b."PropertyId" = @request_PropertyId AND b."Status" IN (1, 2) AND b."CheckInDate" < @request_CheckOutDate AND @request_CheckInDate < b."CheckOutDate")
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (6ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = Date), @p2='?' (DbType = Time), @p3='?' (DbType = Date), @p4='?' (DbType = Time), @p5='?' (DbType = DateTime), @p6='?' (DbType = Guid), @p7='?' (DbType = Guid), @p8='?' (DbType = Int32), @p9='?' (DbType = Decimal), @p10='?' (DbType = Guid), @p11='?' (DbType = DateTime), @p12='?' (DbType = Boolean), @p13='?', @p14='?', @p15='?' (DbType = Int32), @p16='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "Bookings" ("Id", "CheckInDate", "CheckInTime", "CheckOutDate", "CheckOutTime", "CreatedAtUtc", "GuestId", "PropertyId", "Status", "TotalPrice")
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9);
+      INSERT INTO "Notifications" ("Id", "CreatedAtUtc", "IsRead", "Message", "Title", "Type", "UserId")
+      VALUES (@p10, @p11, @p12, @p13, @p14, @p15, @p16);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@request_UserId='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT u."Id", u."CreatedAtUtc", u."Email", u."FullName", u."KycStatus", u."Role"
+      FROM "Users" AS u
+      WHERE u."Id" = @request_UserId
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@request_PropertyId='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT p."Id", p."Address", p."City", p."Country", p."CreatedAtUtc", p."Description", p."IsActive", p."OwnerId", p."PricePerNight", p."Title"
+      FROM "Properties" AS p
+      WHERE p."Id" = @request_PropertyId AND p."IsActive"
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (7ms) [Parameters=[@request_UserId='?' (DbType = Guid), @request_PropertyId='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+          SELECT 1
+          FROM "Favorites" AS f
+          WHERE f."UserId" = @request_UserId AND f."PropertyId" = @request_PropertyId)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (10ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = DateTime), @p2='?' (DbType = Guid), @p3='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "Favorites" ("Id", "CreatedAtUtc", "PropertyId", "UserId")
+      VALUES (@p0, @p1, @p2, @p3);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@userId='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+          SELECT 1
+          FROM "Users" AS u
+          WHERE u."Id" = @userId)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[@userId='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT n."Id", n."UserId", CASE n."Type"
+          WHEN 1 THEN 'BookingConfirmed'
+          WHEN 2 THEN 'KycApproved'
+          WHEN 3 THEN 'KycRejected'
+          WHEN 4 THEN 'CheckInReminder'
+          WHEN 5 THEN 'CheckOutReminder'
+          ELSE n."Type"::text
+      END, n."Title", n."Message", n."IsRead", n."CreatedAtUtc"
+      FROM "Notifications" AS n
+      WHERE n."UserId" = @userId
+      ORDER BY n."CreatedAtUtc" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@ownerId='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT p."Id", p."Address", p."City", p."Country", p."CreatedAtUtc", p."Description", p."IsActive", p."OwnerId", p."PricePerNight", p."Title"
+      FROM "Properties" AS p
+      WHERE p."OwnerId" = @ownerId
+      ORDER BY p."City", p."Title"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (73ms) [Parameters=[@propertyIds='?' (DbType = Object), @to='?' (DbType = Date), @from='?' (DbType = Date)], CommandType='Text', CommandTimeout='30']
+      SELECT b."Id", b."CheckInDate", b."CheckInTime", b."CheckOutDate", b."CheckOutTime", b."CreatedAtUtc", b."GuestId", b."PropertyId", b."Status", b."TotalPrice"
+      FROM "Bookings" AS b
+      WHERE b."PropertyId" = ANY (@propertyIds) AND b."Status" = 2 AND b."CheckInDate" < @to AND @from < b."CheckOutDate"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@ownerId='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT p."Id", p."Address", p."City", p."Country", p."CreatedAtUtc", p."Description", p."IsActive", p."OwnerId", p."PricePerNight", p."Title"
+      FROM "Properties" AS p
+      WHERE p."OwnerId" = @ownerId
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@propertyIds='?' (DbType = Object), @to='?' (DbType = Date), @from='?' (DbType = Date)], CommandType='Text', CommandTimeout='30']
+      SELECT b."Id", p."Title", p."City", u."FullName", u."Email", b."CheckInDate", b."CheckOutDate", b."CheckInTime", b."CheckOutTime", b."TotalPrice"
+      FROM "Bookings" AS b
+      INNER JOIN "Properties" AS p ON b."PropertyId" = p."Id"
+      INNER JOIN "Users" AS u ON b."GuestId" = u."Id"
+      WHERE b."PropertyId" = ANY (@propertyIds) AND b."Status" = 2 AND b."CheckInDate" < @to AND @from < b."CheckOutDate"
+      ORDER BY b."CheckInDate"
